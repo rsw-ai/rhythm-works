@@ -129,7 +129,7 @@ export default function CaseStudyDetail() {
             <Reveal>
               <figure className="card-surface p-8 sm:p-10">
                 <Quote className="h-8 w-8 text-story" />
-                <blockquote className="mt-5 font-display text-3xl font-semibold leading-snug text-studio sm:text-4xl">
+                <blockquote className="accent-serif mt-5 text-3xl leading-snug text-studio sm:text-4xl">
                   &ldquo;{cs.quote.text}&rdquo;
                 </blockquote>
                 <figcaption className="mt-6 text-sm text-ash">

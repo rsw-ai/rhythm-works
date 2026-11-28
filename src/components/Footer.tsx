@@ -48,7 +48,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-3 lg:col-span-7">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-7">
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.3em] text-studio/50">Explore</h3>
             <ul className="mt-5 space-y-3">
@@ -73,7 +73,7 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h3 className="text-xs font-semibold uppercase tracking-[0.3em] text-studio/50">Contact</h3>
             <ul className="mt-5 space-y-4 text-sm text-studio/80">
               <li className="flex items-start gap-3">
@@ -120,7 +120,7 @@ export default function Footer() {
           <p>
             &copy; {year} {brand.name}. All rights reserved.
           </p>
-          <p className="uppercase tracking-[0.3em]">{brand.subline}</p>
+          <p className="text-center uppercase tracking-[0.18em] sm:text-right sm:tracking-[0.3em]">{brand.subline}</p>
         </div>
       </div>
     </footer>

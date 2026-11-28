@@ -108,7 +108,7 @@ export default function Contact() {
   }
 
   const inputCls =
-    "w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3.5 text-sm text-studio placeholder:text-studio/30 outline-none transition focus:border-story focus:ring-2 focus:ring-story/30";
+    "w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3.5 text-base text-studio placeholder:text-studio/30 sm:text-sm outline-none transition focus:border-story focus:ring-2 focus:ring-story/30";
   const labelCls = "mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-studio/60";
   const errCls = "mt-2 text-xs text-story-light";
 
@@ -126,7 +126,7 @@ export default function Contact() {
 
       <section className="container-x grid gap-10 pb-24 lg:grid-cols-12">
         {/* Form */}
-        <Reveal className="lg:col-span-7">
+        <Reveal className="min-w-0 lg:col-span-7">
           <div className="card-surface p-6 sm:p-10">
             <AnimatePresence mode="wait">
               {status === "sent" ? (
@@ -275,7 +275,7 @@ export default function Contact() {
         </Reveal>
 
         {/* Sidebar */}
-        <div className="space-y-5 lg:col-span-5">
+        <div className="min-w-0 space-y-5 lg:col-span-5">
           <Reveal delay={0.1}>
             <a
               href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent("Hi Rhythm StoryWorks, I would like to discuss a project.")}`}
@@ -303,7 +303,7 @@ export default function Contact() {
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-story/10 text-story"><Mail className="h-4 w-4" /></span>
                 <div>
                   <p className="text-xs uppercase tracking-[0.2em] text-ash">Email</p>
-                  <a href={`mailto:${brand.email}`} className="font-medium text-studio hover:text-story">{brand.email}</a>
+                  <a href={`mailto:${brand.email}`} className="break-all font-medium text-studio hover:text-story">{brand.email}</a>
                 </div>
               </li>
               <li className="flex items-start gap-4">
@@ -319,7 +319,7 @@ export default function Contact() {
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-story/10 text-story"><Globe className="h-4 w-4" /></span>
                 <div>
                   <p className="text-xs uppercase tracking-[0.2em] text-ash">Website</p>
-                  <a href={brand.website} target="_blank" rel="noreferrer" className="font-medium text-studio hover:text-story">{brand.websiteLabel}</a>
+                  <a href={brand.website} target="_blank" rel="noreferrer" className="break-all font-medium text-studio hover:text-story">{brand.websiteLabel}</a>
                 </div>
               </li>
               <li className="flex items-start gap-4">

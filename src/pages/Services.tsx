@@ -98,7 +98,10 @@ export default function Services() {
                     ))}
                   </ul>
                   <div className="mt-8">
-                    <Button to={`/contact?service=${encodeURIComponent(s.title)}`}>Enquire about {s.title}</Button>
+                    <Button to={`/contact?service=${encodeURIComponent(s.title)}`}>
+                      <span className="sm:hidden">Enquire now</span>
+                      <span className="hidden sm:inline">Enquire about {s.title}</span>
+                    </Button>
                   </div>
                 </div>
                 <div className={`lg:col-span-6 ${flip ? "lg:order-1" : ""}`}>
@@ -142,7 +145,7 @@ export default function Services() {
                   }`}
                 >
                   {p.featured && (
-                    <span className="absolute right-6 top-6 rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em]">
+                    <span className="mb-4 inline-block self-start rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] sm:absolute sm:right-6 sm:top-6 sm:mb-0">
                       Most popular
                     </span>
                   )}

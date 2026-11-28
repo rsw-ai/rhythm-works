@@ -17,14 +17,14 @@ export default function PageHero({
     <section className="relative overflow-hidden pt-36 pb-16 sm:pt-44 sm:pb-24">
       <div className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-story/20 blur-[160px] animate-pulse-slow" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.04),transparent_60%)]" />
-      <span className="text-outline pointer-events-none absolute -right-4 bottom-0 select-none whitespace-nowrap font-display text-[18vw] font-extrabold uppercase leading-none lg:text-[13rem]">
+      <span className="text-outline pointer-events-none absolute -right-4 bottom-0 hidden select-none whitespace-nowrap sm:block font-display text-[18vw] font-extrabold uppercase leading-none lg:text-[13rem]">
         {eyebrow}
       </span>
       <motion.div
         initial={{ opacity: 0, scale: 1.04 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, delay: 0.3 }}
-        className="absolute inset-x-4 bottom-4 top-24 sm:inset-x-8 sm:top-28"
+        className="absolute inset-x-8 bottom-4 top-28 hidden sm:block"
       >
         <Viewfinder className="inset-0" label={eyebrow} />
       </motion.div>

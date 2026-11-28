@@ -257,8 +257,8 @@ function ServicesReel() {
   });
 
   return (
-    <section ref={section} style={{ height: `calc(100vh + ${dist}px)` }} className="relative">
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-20">
+    <section ref={section} style={{ height: `calc(100svh + ${dist}px)` }} className="relative">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-20">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(185,35,50,0.12),transparent_60%)]" />
         <span className="text-outline pointer-events-none absolute -bottom-10 left-0 whitespace-nowrap font-display text-[22vw] font-extrabold leading-none">
           SERVICES

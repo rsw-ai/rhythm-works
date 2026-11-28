@@ -23,7 +23,7 @@ export default function Portfolio() {
         }
         text="A selection of reels, films, photography, brand identities and campaigns. Filter by format or browse it all."
       >
-        <div className="flex flex-wrap gap-2">
+        <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden [&>*]:shrink-0 [&>*]:whitespace-nowrap">
           {categories.map((c) => (
             <Chip key={c} active={active === c} onClick={() => setActive(c)}>
               {c}
