@@ -149,7 +149,8 @@ export default function LensLogo({ ready = true, interactive = true }: { ready?:
           style={{ transform: "translateZ(70px)" }}
           className="absolute inset-[23%]"
         >
-          <img src="/brand/logo-mark.png" alt="" className="logo-glow h-full w-full" />
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(185,35,50,0.5)_0%,rgba(185,35,50,0.18)_45%,transparent_70%)]" />
+          <img src="/brand/logo-mark.png" alt="" className="relative h-full w-full" />
           <div className="logo-shine absolute inset-0" />
         </motion.div>
 

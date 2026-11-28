@@ -5,7 +5,7 @@ import { ArrowDown, Play, ArrowUpRight } from "lucide-react";
 import { Button, Reveal, SectionHeading } from "@/components/ui";
 import { StatsBand, Testimonials, CTA } from "@/components/Sections";
 import ServiceIcon from "@/components/ServiceIcon";
-import { useIntroDone, Viewfinder, MaskLine, Dust } from "@/components/Cinema";
+import { useIntroDone, useIsMobile, Viewfinder, MaskLine, Dust } from "@/components/Cinema";
 import LensLogo from "@/components/LensLogo";
 import Marquee from "@/components/Marquee";
 import PortfolioCard from "@/components/PortfolioCard";
@@ -14,12 +14,13 @@ import { brand, values, services, portfolio, industries, process, img, caseStudi
 function Hero() {
   const ref = useRef<HTMLElement>(null);
   const ready = useIntroDone();
+  const isMobile = useIsMobile();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [0, 160]);
   const opacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
   const lensY = useTransform(scrollYProgress, [0, 1], [0, -90]);
   const lensScale = useTransform(scrollYProgress, [0, 1], [1, 1.15]);
-  const bars = useTransform(scrollYProgress, [0, 1], ["6vh", "14vh"]);
+  const barScale = useTransform(scrollYProgress, [0, 1], [0.43, 1]);
 
   const t = (d: number) => ({ duration: 0.8, delay: d, ease: [0.22, 1, 0.36, 1] as const });
 
@@ -32,10 +33,10 @@ function Hero() {
           initial={{ opacity: 0 }}
           animate={ready ? { opacity: 1 } : {}}
           transition={{ duration: 2.4, delay: 0.2 }}
-          className="absolute -top-[20%] right-[5%] h-[140%] w-[70%] origin-top bg-[conic-gradient(from_180deg_at_70%_0%,transparent_42%,rgba(255,235,225,0.07)_49%,rgba(255,235,225,0.02)_53%,transparent_58%)] blur-md"
+          className="absolute -top-[20%] right-[5%] h-[140%] w-[70%] origin-top max-lg:hidden bg-[conic-gradient(from_180deg_at_70%_0%,transparent_42%,rgba(255,235,225,0.07)_49%,rgba(255,235,225,0.02)_53%,transparent_58%)] blur-md"
         />
         <Dust className="opacity-80" />
-        <div className="absolute -left-40 bottom-0 h-[480px] w-[480px] rounded-full bg-story/15 blur-[160px]" />
+        <div className="absolute -left-40 bottom-0 h-[480px] w-[480px] rounded-full bg-story/15 blur-[160px] max-lg:hidden" />
         {/* anamorphic lens flare */}
         <motion.div
           initial={{ scaleX: 0, opacity: 0 }}
@@ -47,25 +48,29 @@ function Hero() {
       </div>
 
       {/* letterbox bars that deepen as you scroll */}
-      <motion.div style={{ height: bars }} className="absolute inset-x-0 top-0 z-10 bg-black" />
-      <motion.div style={{ height: bars }} className="absolute inset-x-0 bottom-0 z-10 bg-black" />
+      <motion.div style={{ scaleY: barScale, originY: 0 }} className="absolute inset-x-0 top-0 z-10 h-[14vh] bg-black" />
+      <motion.div style={{ scaleY: barScale, originY: 1 }} className="absolute inset-x-0 bottom-0 z-10 h-[14vh] bg-black" />
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : {}}
-        transition={{ duration: 1, delay: 0.6 }}
-        className="absolute inset-x-8 bottom-[calc(6vh+1rem)] top-[calc(6vh+5.5rem)] hidden sm:block lg:top-[calc(6vh+6rem)]"
-      >
-        <Viewfinder className="inset-0" label="Scene 01 &middot; Take 01" />
-      </motion.div>
+      {!isMobile && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={ready ? { opacity: 1 } : {}}
+          transition={{ duration: 1, delay: 0.6 }}
+          className="absolute inset-x-8 bottom-[calc(6vh+1rem)] top-[calc(6vh+6rem)]"
+        >
+          <Viewfinder className="inset-0" label="Scene 01 &middot; Take 01" />
+        </motion.div>
+      )}
 
-      {/* mobile: the lens sits behind the type */}
-      <motion.div
-        style={{ y: lensY }}
-        className="pointer-events-none absolute left-1/2 top-[30%] w-[115vw] max-w-[620px] -translate-x-1/2 -translate-y-1/2 opacity-[0.18] lg:hidden"
-      >
-        <LensLogo ready={ready} interactive={false} />
-      </motion.div>
+      {/* mobile: a still logo behind the type (the animated lens is desktop only) */}
+      {isMobile && (
+        <img
+          src="/brand/logo-mark.png"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[30%] w-[100vw] max-w-[520px] -translate-x-1/2 -translate-y-1/2 opacity-[0.13]"
+        />
+      )}
 
       <div className="container-x relative z-20 grid items-center gap-6 lg:grid-cols-12">
         <motion.div style={{ y, opacity }} className="lg:col-span-7">
@@ -113,9 +118,7 @@ function Hero() {
         </motion.div>
 
         <motion.div style={{ y: lensY, scale: lensScale }} className="hidden lg:col-span-5 lg:block">
-          <div className="ml-auto w-full max-w-[min(38vw,68vh)]">
-            <LensLogo ready={ready} />
-          </div>
+          <div className="ml-auto w-full max-w-[min(38vw,68vh)]">{!isMobile && <LensLogo ready={ready} />}</div>
         </motion.div>
       </div>
 
@@ -228,8 +231,72 @@ function FeaturedWork() {
   );
 }
 
+function ReelCard({ s, className }: { s: (typeof services)[number]; className: string }) {
+  return (
+    <Link
+      to={`/services#${s.id}`}
+      data-cursor="Explore"
+      className={`group relative flex shrink-0 flex-col overflow-hidden rounded-md bg-charcoal ${className}`}
+    >
+      <img
+        src={img(`rs-service-${s.id}`, 800, 900)}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover opacity-50 grayscale lg:transition lg:duration-700 lg:group-hover:scale-105 lg:group-hover:opacity-70 lg:group-hover:grayscale-0"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/10" />
+      <div className="relative flex items-center justify-between p-6">
+        <span className="grid h-12 w-12 place-items-center rounded-xl bg-story text-white shadow-[0_0_30px_-6px_#b92332]">
+          <ServiceIcon name={s.icon} />
+        </span>
+        <span className="font-mono text-xs tracking-[0.2em] text-studio/50">RS-{s.index}</span>
+      </div>
+      <div className="relative mt-auto p-6">
+        <span className="font-display text-8xl leading-none text-story/25">{s.index}</span>
+        <h3 className="mt-2 font-display text-4xl text-studio">{s.title}</h3>
+        <p className="mt-2 text-sm font-medium text-story">{s.tagline}</p>
+        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ash">{s.description}</p>
+      </div>
+    </Link>
+  );
+}
+
+/** Touch devices: a plain swipeable row. No scroll-jacking, no scroll-linked animation. */
+function ServicesSwipe() {
+  return (
+    <section className="relative overflow-hidden py-16 sm:py-20">
+      <div className="container-x">
+        <span className="eyebrow">Our services</span>
+        <h2 className="h-display mt-4 text-4xl text-studio sm:text-5xl">
+          Seven ways we bring <span className="text-story">your story to life.</span>
+        </h2>
+      </div>
+      <div className="mt-8">
+        <div className="sprockets" />
+        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain bg-[#070707] px-5 py-3 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden">
+          {services.map((s) => (
+            <ReelCard key={s.id} s={s} className="h-[400px] w-[78vw] max-w-[360px] snap-center" />
+          ))}
+          <Link
+            to="/services"
+            className="grid h-[400px] w-[60vw] max-w-[280px] shrink-0 snap-center place-items-center rounded-md border border-dashed border-white/15"
+          >
+            <span className="text-center">
+              <span className="block font-display text-4xl text-studio">All services</span>
+              <ArrowUpRight className="mx-auto mt-4 h-8 w-8 text-story" />
+            </span>
+          </Link>
+        </div>
+        <div className="sprockets" />
+      </div>
+      <p className="container-x mt-4 text-[10px] uppercase tracking-[0.3em] text-ash">Swipe to explore &rarr;</p>
+    </section>
+  );
+}
+
 /** Services as a 35mm film strip that scrolls sideways while you scroll down. */
-function ServicesReel() {
+function ServicesReelPinned() {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
@@ -285,32 +352,7 @@ function ServicesReel() {
           <div className="sprockets" />
           <motion.div ref={track} style={{ x }} className="flex w-max gap-3 bg-[#070707] px-5 py-3 sm:px-8 lg:px-12">
             {services.map((s) => (
-              <Link
-                key={s.id}
-                to={`/services#${s.id}`}
-                data-cursor="Explore"
-                className="group relative flex h-[48vh] max-h-[440px] min-h-[320px] w-[78vw] shrink-0 flex-col overflow-hidden rounded-md bg-charcoal sm:w-[400px]"
-              >
-                <img
-                  src={img(`rs-service-${s.id}`, 800, 900)}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-50 grayscale transition duration-700 group-hover:scale-105 group-hover:opacity-70 group-hover:grayscale-0"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/10" />
-                <div className="relative flex items-center justify-between p-6">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-story text-white shadow-[0_0_30px_-6px_#b92332]">
-                    <ServiceIcon name={s.icon} />
-                  </span>
-                  <span className="font-mono text-xs tracking-[0.2em] text-studio/50">RS-{s.index}</span>
-                </div>
-                <div className="relative mt-auto p-6">
-                  <span className="font-display text-8xl font-extrabold leading-none text-story/25">{s.index}</span>
-                  <h3 className="mt-2 font-display text-4xl font-bold text-studio">{s.title}</h3>
-                  <p className="mt-2 text-sm font-medium text-story">{s.tagline}</p>
-                  <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ash">{s.description}</p>
-                </div>
-              </Link>
+              <ReelCard key={s.id} s={s} className="h-[48vh] max-h-[440px] min-h-[320px] w-[78vw] sm:w-[400px]" />
             ))}
             <Link
               to="/services"
@@ -334,6 +376,11 @@ function ServicesReel() {
       </div>
     </section>
   );
+}
+
+function ServicesReel() {
+  const isMobile = useIsMobile();
+  return isMobile ? <ServicesSwipe /> : <ServicesReelPinned />;
 }
 
 function Process() {

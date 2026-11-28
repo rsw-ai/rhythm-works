@@ -97,8 +97,8 @@ export function CTA({
       <Reveal>
         <div className="relative overflow-hidden rounded-3xl bg-story px-8 py-16 text-center sm:px-16 sm:py-24">
           <div className="grain" />
-          <div className="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-white/10 blur-3xl animate-drift" />
-          <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-ink/30 blur-3xl" />
+          <div className="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-white/10 blur-3xl animate-drift max-lg:hidden" />
+          <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-ink/30 blur-3xl max-lg:hidden" />
           <img
             src="/brand/logo-mark-dark.png"
             alt=""

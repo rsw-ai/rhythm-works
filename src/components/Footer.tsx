@@ -6,7 +6,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="relative overflow-hidden border-t border-white/5 bg-ink">
-      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-story/15 blur-[140px]" />
+      <div className="pointer-events-none absolute -bottom-40 left-1/2 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-story/15 blur-[140px] max-lg:hidden" />
 
       <div className="container-x relative grid gap-12 py-20 lg:grid-cols-12">
         <div className="lg:col-span-5">

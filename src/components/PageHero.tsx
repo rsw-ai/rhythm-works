@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
-import { Viewfinder } from "@/components/Cinema";
+import { Viewfinder, useIsMobile } from "@/components/Cinema";
 
 export default function PageHero({
   eyebrow,
@@ -13,21 +13,24 @@ export default function PageHero({
   text?: string;
   children?: ReactNode;
 }) {
+  const isMobile = useIsMobile();
   return (
     <section className="relative overflow-hidden pt-36 pb-16 sm:pt-44 sm:pb-24">
-      <div className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-story/20 blur-[160px] animate-pulse-slow" />
+      <div className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-story/20 blur-[160px] animate-pulse-slow max-lg:hidden" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.04),transparent_60%)]" />
       <span className="text-outline pointer-events-none absolute -right-4 bottom-0 hidden select-none whitespace-nowrap sm:block font-display text-[18vw] font-extrabold uppercase leading-none lg:text-[13rem]">
         {eyebrow}
       </span>
-      <motion.div
-        initial={{ opacity: 0, scale: 1.04 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1, delay: 0.3 }}
-        className="absolute inset-x-8 bottom-4 top-28 hidden sm:block"
-      >
-        <Viewfinder className="inset-0" label={eyebrow} />
-      </motion.div>
+      {!isMobile && (
+        <motion.div
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.3 }}
+          className="absolute inset-x-8 bottom-4 top-28 hidden sm:block"
+        >
+          <Viewfinder className="inset-0" label={eyebrow} />
+        </motion.div>
+      )}
       <div className="container-x relative">
         <motion.span
           initial={{ opacity: 0, y: 10 }}

@@ -12,8 +12,8 @@ export const brand = {
   website: "https://www.rhythmstoryworks.com",
   websiteLabel: "www.rhythmstoryworks.com",
   address: "Hyderabad, India",
-  instagram: "https://instagram.com/rhythmstoryworks",
-  instagramHandle: "Rhythmstoryworks",
+  instagram: "https://www.instagram.com/rhythmstoryworks.media",
+  instagramHandle: "rhythmstoryworks.media",
   facebook: "https://facebook.com/rhythmstoryworks",
   youtube: "https://youtube.com/@rhythmstoryworks",
 };

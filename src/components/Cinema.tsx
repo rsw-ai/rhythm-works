@@ -12,6 +12,23 @@ const isBrowser = typeof window !== "undefined";
 export const prefersReducedMotion = () =>
   isBrowser && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Phones, tablets and any touch device: render the lighter version of every effect. */
+const MOBILE_QUERY = "(max-width: 1023px), (pointer: coarse)";
+
+export function useIsMobile() {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(MOBILE_QUERY);
+      m.addEventListener("change", cb);
+      return () => m.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(MOBILE_QUERY).matches,
+    () => false,
+  );
+}
+
+const isCoarsePointer = () => isBrowser && window.matchMedia("(pointer: coarse)").matches;
+
 const INTRO_KEY = "rs-intro-played";
 
 function shouldPlayIntro() {
@@ -69,7 +86,7 @@ export function scrollToTop() {
 
 export function useSmoothScroll() {
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || isCoarsePointer()) return;
     const l = new Lenis({ lerp: 0.12, smoothWheel: true, wheelMultiplier: 0.95, anchors: { offset: -80 } });
     lenis = l;
     if (!introDone) l.stop();
@@ -128,7 +145,7 @@ export function IntroSequence() {
 
           <motion.div
             className="absolute inset-0 grid place-items-center"
-            exit={{ opacity: 0, scale: 1.08, filter: "blur(8px)" }}
+            exit={{ opacity: 0, scale: 1.08 }}
             transition={{ duration: 0.5 }}
           >
             <AnimatePresence mode="wait">
@@ -229,7 +246,7 @@ export function FilmOverlay() {
         className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-story shadow-[0_0_12px_#b92332]"
         aria-hidden="true"
       />
-      <div className="pointer-events-none fixed inset-0 z-[55] overflow-hidden" aria-hidden="true">
+      <div className="pointer-events-none fixed inset-0 z-[55] overflow-hidden max-lg:hidden" aria-hidden="true">
         <div className="grain !opacity-[0.045]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.55)_100%)]" />
       </div>
@@ -306,19 +323,18 @@ export function Timecode({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const start = performance.now();
-    let id = 0;
     const pad = (n: number) => String(n).padStart(2, "0");
-    const tick = (t: number) => {
-      const total = Math.floor(((t - start) / 1000) * 24);
+    const tick = () => {
+      const total = Math.floor(((performance.now() - start) / 1000) * 24);
       const f = total % 24;
       const s = Math.floor(total / 24) % 60;
       const m = Math.floor(total / 1440) % 60;
       const h = Math.floor(total / 86400);
       if (ref.current) ref.current.textContent = `${pad(h)}:${pad(m)}:${pad(s)}:${pad(f)}`;
-      id = requestAnimationFrame(tick);
     };
-    id = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(id);
+    tick();
+    const id = setInterval(tick, 84);
+    return () => clearInterval(id);
   }, []);
   return (
     <span ref={ref} className={`font-mono tabular-nums ${className}`}>
@@ -398,7 +414,7 @@ export function Dust({ className = "", count = 70 }: { className?: string; count
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas || prefersReducedMotion()) return;
+    if (!canvas || prefersReducedMotion() || isCoarsePointer()) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     let w = 0;

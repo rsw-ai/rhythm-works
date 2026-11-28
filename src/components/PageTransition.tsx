@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
+import { useIsMobile } from "@/components/Cinema";
 
 const ease = [0.76, 0, 0.24, 1] as const;
 
@@ -20,6 +21,19 @@ function Panel({ className, inDelay, outDelay }: { className: string; inDelay: n
 }
 
 export default function PageTransition({ children }: { children: ReactNode }) {
+  const isMobile = useIsMobile();
+  if (isMobile) {
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.18, ease: "easeOut" }}
+      >
+        {children}
+      </motion.div>
+    );
+  }
   return (
     <>
       <motion.div

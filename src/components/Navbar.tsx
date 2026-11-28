@@ -127,7 +127,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="relative grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink/50 text-studio backdrop-blur-md lg:hidden"
+              className="relative grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink/80 text-studio lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
